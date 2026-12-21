@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quick Bite Restaurant</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Jost:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <b>Quick Bite</b>
+    <div><a href="#offers">Offers</a><a href="#favourites">Favourites</a><a href="#order">Order</a><a href="#about">About</a></div>
+  </nav>
+  <header>
+    <h1>Quick Bite Restaurant</h1>
+    <p>Hot burgers, cheesy pizza and cold drinks, made the way you like them.</p>
+    <a class="cta" href="#order">Order your meal</a>
+  </header>
+
+  <section class="wide" id="offers">
+    <h2>Offers on your bill</h2>
+    <div class="grid">
+      <article><strong>10% off</strong><p>On a subtotal from Rs. 2,000 to below Rs. 4,000.</p></article>
+      <article><strong>15% off</strong><p>On a subtotal of Rs. 4,000 or above.</p></article>
+      <article><strong>Home delivery</strong><p>Rs. 200 per order. Dine-in and takeaway are free of extra charges.</p></article>
+    </div>
+  </section>
+
+  <section class="wide" id="favourites">
+    <h2>Crowd favourites</h2>
+    <div class="grid">
+      <article><span>🍔</span><h3>Zinger burger</h3><p>Crispy chicken in a soft bun. Rs. 450</p></article>
+      <article><span>🍕</span><h3>Medium pizza</h3><p>Great for sharing with a friend. Rs. 950</p></article>
+      <article><span>🍨</span><h3>Ice cream</h3><p>A sweet, cold finish. Rs. 250</p></article>
+    </div>
+  </section>
+
+  <h2 class="title" id="order">Build your order</h2>
+  <main>
+    <section class="box">
+      <h2>Your details</h2>
+      <form id="customerForm" novalidate>
+        <label>Customer name <input type="text" id="custName" placeholder="e.g. Ahmed Ali"></label>
+        <label>Contact number <input type="tel" id="contact" placeholder="0300-1234567"></label>
+        <label>Order type
+          <select id="orderType">
+            <option value="">Select one</option>
+            <option>Dine-in</option>
+            <option>Takeaway</option>
+            <option>Home Delivery</option>
+          </select>
+        </label>
+        <button type="submit">Start Order</button>
+        <p class="error" id="formError" role="alert"></p>
+      </form>
+    </section>
+
+    <section class="box hidden" id="menuSection">
+      <h2>Menu</h2>
+      <div id="menu"></div>
+      <label>Number of meals (1 to 10) <input type="number" id="qty" min="1" max="10" value="1"></label>
+      <p class="subtotal">Live subtotal: <b id="liveTotal">Rs. 0</b></p>
+      <p class="error" id="orderError" role="alert"></p>
+      <button type="button" id="placeBtn">Place Order</button>
+      <button type="button" id="resetBtn" class="light">Reset</button>
+    </section>
+  </main>
+
+  <section class="wide" id="about">
+    <h2>How ordering works</h2>
+    <ol class="steps">
+      <li>Enter your name, contact number and order type.</li>
+      <li>Choose one option in each category and set the number of meals.</li>
+      <li>Review your bill, then confirm or modify it.</li>
+    </ol>
+    <h2>About us</h2>
+    <p>Quick Bite is a small family style restaurant serving fast food that is fresh, filling and fairly priced. Every order is prepared after you confirm it.</p>
+  </section>
+
+
+  <div class="overlay hidden" id="modal">
+    <div class="receipt" role="dialog" aria-modal="true" aria-label="Order Summary">
+      <button type="button" class="close" id="closeBtn" aria-label="Close">&times;</button>
+      <h2>Order Summary</h2>
+      <div id="summary"></div>
+      <p id="thanks" class="thanks" role="status"></p>
+      <button type="button" id="modifyBtn" class="light">Modify Order</button>
+      <button type="button" id="confirmBtn">Confirm Order</button>
+    </div>
+  </div>
+
+  <footer>Made by Rumaisa Yasin, Roll No. 253</footer>
+  <script src="script.js"></script>
+</body>
+</html>
